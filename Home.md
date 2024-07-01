@@ -48,3 +48,4 @@ This special class allows you to change how frequently your pups will spawn base
 Other bits of info that you should probably know.
 * You should set your pups' stats in the `SlugcatStats` Constructor.
 * The point in which the pup has its PupType generated is in `Player.NPCStats`
+* `PupManager` blacklists certain IDs, which you can modify.
