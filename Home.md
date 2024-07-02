@@ -10,6 +10,7 @@ Here's a list of optional arguments that you can add to your PupType.
 * `foodToHibernate` - The minimum required food this type of pup needs to hibernate.
 * `maxFood` - The maximum food this type of pup can store.
 * `hideInMenu` - Should this pup not be shown in the menu? Primarily intended for pups that use pre-existing campaigns.
+* `allowSpawningInArena` - Intended for those who use a custom campaign, and wish to prevent users from allowing this pup from spawning in Arena.
 * `disableCustomSpawnWeight` - Intended for those who use a custom campaign, and wish to prevent users from modifying its spawn weight.
 * `spawnModifiersList` - Allows you to modify your own Spawn Weight based on the region the newly spawned pup is in, and what campaign this takes place in. To use this, you'll have to make a list of `SpawnModifiers`.
 
