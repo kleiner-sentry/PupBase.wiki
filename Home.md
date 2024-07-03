@@ -44,7 +44,8 @@ This special class allows you to change how frequently your pups will spawn base
 * `str` - Can represent either the region ID or the name of the campaign the pup is in.
 * `type` - 0 = Campaign, 1 = Region.
 * `multiplier` - How much this modifier will multiply its spawn weight.
-* `exclusive` - Will this pup only spawn in this region/campaign?
+* `exclusive` - A tag used to make this specific campaign/region only allow your kind of pup. If another PupType has this exclusive tag in the same region as this is used in, they'll both spawn.
+* `unique` - Make this kind of pup only spawn in this campaign/region.
 # Misc
 Other bits of info that you should probably know.
 * You should set your pups' stats in the `SlugcatStats` Constructor.
