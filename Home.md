@@ -41,7 +41,7 @@ This class is what you'll be using to access the pups assigned `PupType`, locate
 * `PupType` - Not to confuse this for the class, this function will skip ahead and return you the pups assigned `PupType`. Used to make code look cleaner. But aside from that, it's not necessary.
 ## `PupType`
 Although this class was designed to contain stats, it does have a few functions of its own.
-* `CalculateWeight` - Primarily used in the process of generating PupTypes. It calculates its true spawn weight based on what region it's in, and what campaign it's in, using all of the spawn modifiers listed in `PupType` if it outputs a 0, it means it was prevented from spawning. Check the debug for more info. I don't recommend frequently using this, for the sake of performance.
+* `CalculateWeight` - Primarily used in the process of generating PupTypes. It calculates its true spawn weight based on what region it's in, and what campaign it's in, using all of the spawn modifiers listed in `PupType` if it outputs a 0, it means it was prevented from spawning. Check the logs for more info. I don't recommend frequently using this, for the sake of performance.
 * `SpawnModifiersToString` - lists all spawn modifiers in string form.
 ### `SpawnModifiers`
 This special class allows you to change how frequently your pups will spawn based on what region or campaign it's in.
@@ -55,6 +55,7 @@ Other bits of info that you should probably know.
 * You should set your pups' stats in the `SlugcatStats` Constructor.
 * The point in which the pup has its PupType generated is in `Player.NPCStats`, before the stats are created.
 * `PupManager` blacklists certain IDs, which is something modders can modify.
+*If you want to see what PupBase is going on go to `Rain World\BepInEx\LogOutput.log`. If you want to see even more info, enable the debug setting in the remix menu.
 
 If you wish to modify your pup's stats or personality, I highly recommend IL hooking NPCStats. Here's some example code I use.
 ```
