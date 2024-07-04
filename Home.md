@@ -55,7 +55,7 @@ Other bits of info that you should probably know.
 * You should set your pups' stats in the `SlugcatStats` Constructor.
 * The point in which the pup has its PupType generated is in `Player.NPCStats`, before the stats are created.
 * `PupManager` blacklists certain IDs, which is something modders can modify.
-*If you want to see what PupBase is going on go to `Rain World\BepInEx\LogOutput.log`. If you want to see even more info, enable the debug setting in the remix menu.
+* If you want to see what PupBase is going on go to `Rain World\BepInEx\LogOutput.log`. If you want to see even more info, enable the debug setting in the remix menu.
 
 If you wish to modify your pup's stats or personality, I highly recommend IL hooking NPCStats. Here's some example code I use.
 ```
