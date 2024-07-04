@@ -37,7 +37,7 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 * `GenerateType` - Generates a new `PupType` based on the creature given.
 ## `PupStateEx`
 This class is what you'll be using to access the pups assigned `PupType`, located in `PlayerState`. There are a few functions that you can use to access this.
-* `PupState` - there are two of these, one in `Player` and one in `PlayerState`. This will grant you access to the pups `PupType`.
+* `PupState` - there are two of these, one in `Player` and one in `PlayerState`. This will grant you access to the pups assigned `PupType`.
 * `PupType` - Not to confuse this for the class, this function will skip ahead and return you the pups assigned `PupType`. Used to make code look cleaner. But aside from that, it's not necessary.
 ## `PupType`
 Although this class was designed to contain stats, it does have a few functions of its own.
