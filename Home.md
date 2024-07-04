@@ -17,7 +17,7 @@ If you've done things correctly, your new PupType will show up in the mods Regis
 
 Here's an example:
 ```
-`PupManager.Register(new PupType(MOD_NAME, StalkerNames.Stalkerpup, spawnWeight: 100, spawnModifiersList: new List<PupType.SpawnModifiers> { new PupType.SpawnModifiers("Stalker", 0, 1.2f), new PupType.SpawnModifiers("LF", 1, 1.2f) }));`
+PupManager.Register(new PupType(MOD_NAME, StalkerNames.Stalkerpup, spawnWeight: 100, spawnModifiersList: new List<PupType.SpawnModifiers> { new PupType.SpawnModifiers("Stalker", 0, 1.2f), new PupType.SpawnModifiers("LF", 1, 1.2f) }));
 ```
 
 # Using the mod
@@ -58,20 +58,20 @@ Other bits of info that you should probably know.
 
 If you wish to modify your pups PupStats, or personality, I highly recommend you IL hook NPCStats. Here's some example code I use.
 ```
-`ILCursor statsCurs = new ILCursor(il);`
-`statsCurs.GotoNext(MoveType.After, (Instruction x) => x.MatchStfld<Player.NPCStats>("EyeColor"));`
-`statsCurs.Emit(OpCodes.Ldarg_0);`
-`statsCurs.Emit(OpCodes.Ldarg_1);`
-`statsCurs.EmitDelegate(delegate (Player.NPCStats self, Player player)`
-`{`
-    `if (player.PupType().name == StalkerNames.Stalkerpup)`
-    `{`
-        `//insert pup stats`
+ILCursor statsCurs = new ILCursor(il);
+statsCurs.GotoNext(MoveType.After, (Instruction x) => x.MatchStfld<Player.NPCStats>("EyeColor"));
+statsCurs.Emit(OpCodes.Ldarg_0);
+statsCurs.Emit(OpCodes.Ldarg_1);
+statsCurs.EmitDelegate(delegate (Player.NPCStats self, Player player)
+{
+    if (player.PupType().name == StalkerNames.Stalkerpup)
+    {
+        //insert pup stats
 
-        `AbstractCreature.Personality personality = player.abstractCreature.personality;`
-        `//insert personality stats`
-        `Mathf.Pow(Random.value, 0.25f));`
-    `}`
-`});`
+        AbstractCreature.Personality personality = player.abstractCreature.personality;
+        //insert personality stats
+        Mathf.Pow(Random.value, 0.25f));
+    }
+});
 ```
 If you want to modify its actual stats, I recommend hooking SlucatStats. That one's fairly easy to do, though.
