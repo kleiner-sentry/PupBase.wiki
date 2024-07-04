@@ -15,7 +15,10 @@ Here's a list of optional arguments that you can add to your PupType.
 
 If you've done things correctly, your new PupType will show up in the mods Registry. If it does, congrats! Now you can use this mod to distinguish between other types of pups.
 
-Here's an example: `PupManager.Register(new PupType(MOD_NAME, StalkerNames.Stalkerpup, spawnWeight: 100, spawnModifiersList: new List<PupType.SpawnModifiers> { new PupType.SpawnModifiers("Stalker", 0, 1.2f), new PupType.SpawnModifiers("LF", 1, 1.2f) }));`
+Here's an example:
+`
+PupManager.Register(new PupType(MOD_NAME, StalkerNames.Stalkerpup, spawnWeight: 100, spawnModifiersList: new List<PupType.SpawnModifiers> { new PupType.SpawnModifiers("Stalker", 0, 1.2f), new PupType.SpawnModifiers("LF", 1, 1.2f) }));
+`
 
 # Using the mod
 For the most part, you'll likely be checking if a pup is of your type. However, there may be other circumstances where you'll need to do more than that. This mod has some resources here to help you.
@@ -54,7 +57,8 @@ Other bits of info that you should probably know.
 * `PupManager` blacklists certain IDs, which you can modify.
 
 If you wish to modify your pups PupStats, or personality, I highly recommend you IL hook NPCStats. Here's some example code I use.
-`ILCursor statsCurs = new ILCursor(il);
+`
+ILCursor statsCurs = new ILCursor(il);
 statsCurs.GotoNext(MoveType.After, (Instruction x) => x.MatchStfld<Player.NPCStats>("EyeColor"));
 statsCurs.Emit(OpCodes.Ldarg_0);
 statsCurs.Emit(OpCodes.Ldarg_1);
@@ -68,5 +72,6 @@ statsCurs.EmitDelegate(delegate (Player.NPCStats self, Player player)
         //insert personality stats
         Mathf.Pow(Random.value, 0.25f));
     }
-});`
+});
+`
 If you want to modify its actual stats, I recommend hooking SlucatStats. That one's fairly easy to do, though.
