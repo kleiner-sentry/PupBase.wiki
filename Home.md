@@ -25,9 +25,9 @@ For the most part, you'll likely be checking if a pup is of your type. However, 
 ## `PupManager`
 This is a class that manages all of its currently registered PupTypes. Inside, it contains a lot of generic functions that allow you to access specific information within. 
 ### Lists
-* `GetPupTypeList` - Returns a list of all registered `PupType`s.
-* `GetPupTypeListName` - Returns a list of all registered `PupType`s in `SlugcatStats.Name` form.
-* `GetPupTypeListString` - Returns a list of all registered `PupType`s in `String` form.
+* `GetPupTypeList` - Returns a list of all registered `PupType`.
+* `GetPupTypeListName` - Returns a list of all registered `PupType` in `SlugcatStats.Name` form.
+* `GetPupTypeListString` - Returns a list of all registered `PupType` in `String` form.
 ### Getters
 * `GetPupType` - Returns the appropriate `PupType` based on the name given.
 * `TryGetPupType` - Returns `false` if it can't find the `PupType`. Otherwise, It'll return `true`. Can also output the `PupType` found.
