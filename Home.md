@@ -70,6 +70,7 @@ statsCurs.EmitDelegate(delegate (Player.NPCStats self, Player player)
 
         AbstractCreature.Personality personality = player.abstractCreature.personality;
         //insert personality stats
+
         Mathf.Pow(Random.value, 0.25f));
     }
 });
