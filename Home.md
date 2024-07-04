@@ -34,7 +34,7 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 * `TryGetPupTypeFromString` - If the given string contains a name from a `PupType`, it will return `true` and output the `PupType` found.
 ### Misc
 * `Register` - Registers a `PupType` to `PupManager`.
-* `GenerateType` - Generates a new `PupType` based on the creature given.
+* `GenerateType` - Generates a new `PupType` based on the creature given. If a `PupType` can't be generated, it'll default to Slugpup.
 ## `PupStateEx`
 This class is what you'll be using to access the pups assigned `PupType`, located in `PlayerState`. There are a few functions that you can use to access this.
 * `PupState` - there are two of these, one in `Player` and one in `PlayerState`. This will grant you access to the pups assigned `PupType`.
