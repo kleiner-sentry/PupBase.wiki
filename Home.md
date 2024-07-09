@@ -40,6 +40,7 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 * `OverrideSlugpupStuffVariant` - Designed for compatibility for Pups+. Potentially dangerous, only use if you know what you're doing. manually sets the pups variant.
 ## `PupStateEx`
 This class is what you'll be using to access the pups assigned `PupType`, located in `PlayerState`. There are a few functions that you can use to access this.
+
 **NOTE: The variable `pupType` can be null!**
 * `PupState` - there are two of these, one in `Player` and one in `PlayerState`. This will grant you access to the pups assigned `PupType`.
 * `PupType` - Not to confuse this for the class, this function will skip ahead and return you the pups assigned `PupType`. Used to make code look cleaner. But aside from that, it's not necessary.
