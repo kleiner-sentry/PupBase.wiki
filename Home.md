@@ -31,12 +31,16 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 ### Getters
 * `GetPupType` - Returns the appropriate `PupType` based on the name given.
 * `TryGetPupType` - Returns `false` if it can't find the `PupType`. Otherwise, It'll return `true`. Can also output the `PupType` found.
-* `TryGetPupTypeFromString` - If the given string contains a name from a `PupType`, it will return `true` and output the `PupType` found.
+* `GetPupTypeFromString` - Returns the appropriate `PupType` based on the string given.
+* `TryGetPupTypeFromString` - If the given string contains a name from a `PupType`, it will return `true`. Can also output the `PupType` found.
 ### Misc
 * `Register` - Registers a `PupType` to `PupManager`.
 * `GenerateType` - Generates a new `PupType` based on the creature given. If a `PupType` can't be generated, it'll default to Slugpup.
+* `IsPupInUseBySlugpupStuff` - Designed for compatibility for Pups+. It checks if Pups+ is enabled, and if so, it'll return `true` if a Variant has been assigned to the pup.
+* `OverrideSlugpupStuffVariant` - Designed for compatibility for Pups+. Potentially dangerous, only use if you know what you're doing. manually sets the pups variant.
 ## `PupStateEx`
 This class is what you'll be using to access the pups assigned `PupType`, located in `PlayerState`. There are a few functions that you can use to access this.
+**NOTE: The variable `pupType` can be null!**
 * `PupState` - there are two of these, one in `Player` and one in `PlayerState`. This will grant you access to the pups assigned `PupType`.
 * `PupType` - Not to confuse this for the class, this function will skip ahead and return you the pups assigned `PupType`. Used to make code look cleaner. But aside from that, it's not necessary.
 ## `PupType`
