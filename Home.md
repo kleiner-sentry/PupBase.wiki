@@ -8,6 +8,7 @@ Here's a list of optional arguments that you can add to your PupType.
 * `spawnWeight` - Sets how frequently your pup will spawn over others. It does not increase the base spawn rate. The higher it is, the more common it'll be, and vice versa. Its default value is 100.
 * `foodToHibernate` - The minimum required food this type of pup needs to hibernate.
 * `maxFood` - The maximum food this type of pup can store.
+* `mature` - Is this pup an adult?
 * `hideInMenu` - Should this pup not be shown in the menu? Primarily intended for pups that use pre-existing campaigns.
 * `allowSpawningInArena` - Prevents this type of pup from spawning in Arena mode.
 * `disableCustomSpawnWeight` - Prevents users from customizing this `spawnWeight`.
@@ -35,7 +36,7 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 * `TryGetPupTypeFromString` - If the given string contains a name from a `PupType`, it will return `true`. Can also output the `PupType` found.
 ### Misc
 * `Register` - Registers a `PupType` to `PupManager`.
-* `GenerateType` - Generates a new `PupType` based on the creature given. If a `PupType` can't be generated, it'll default to Slugpup.
+* `GenerateType` - Generates a new `PupType` based on the creature given. If a `PupType` can't be generated, it'll default to Slugpup. An additional option is available to generate without needing the pup itself.
 * `IsPupInUseBySlugpupStuff` - Designed for compatibility for Pups+. It checks if Pups+ is enabled, and if so, it'll return `true` if a Variant has been assigned to the pup.
 * `OverrideSlugpupStuffVariant` - Designed for compatibility for Pups+. Potentially dangerous, only use if you know what you're doing. manually sets the pups variant.
 ## `PupStateEx`
