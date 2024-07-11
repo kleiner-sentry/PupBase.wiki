@@ -36,7 +36,7 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 * `TryGetPupTypeFromString` - If the given string contains a name from a `PupType`, it will return `true`. Can also output the `PupType` found.
 ### Misc
 * `Register` - Registers a `PupType` to `PupManager`.
-* `GenerateType` - Generates a new `PupType` based on the creature given. If a `PupType` can't be generated, it'll default to Slugpup. An additional option is available to generate without needing the pup itself.
+* `GenerateType` - Generates a new `PupType` based on the creature given. If a `PupType` can't be generated, it'll default to Slugpup. An additional option is available to generate without needing the pup itself. `maturity` argument can either be 1 (only spawns children) or 2 (only spawns adults). Anything else and it'll spawn anything. 
 * `IsPupInUseBySlugpupStuff` - Designed for compatibility for Pups+. It checks if Pups+ is enabled, and if so, it'll return `true` if a Variant has been assigned to the pup.
 * `OverrideSlugpupStuffVariant` - Designed for compatibility for Pups+. Potentially dangerous, only use if you know what you're doing. manually sets the pups variant.
 ## `PupStateEx`
