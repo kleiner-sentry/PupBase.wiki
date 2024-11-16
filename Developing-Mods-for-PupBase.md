@@ -34,8 +34,10 @@ This class is what you'll be using to access the pups individually assigned `Pup
 * `PupType` - Not to confuse this for the class, this function will skip ahead and return you the pups assigned `PupType`. Used to make code look short and clean.
 ## `PupType`
 This class holds a lot of the important information that this mod will use. It also has a few modules, which you can assign and use to augment how your pup functions.
+### Modules
 * `RegionModifier` && `CampaignModifier` - They both modify the pups spawn weight based on where they are / what story mode campaign they're in. They both have two tags: `Exclusive` - which prevents all other pups from spawning, and `Unique` - which allows your pup to spawn in only the region/campaign it was set to.
 * `AdultModule` - This allows pups to become an adult. You must input your own `SlugcatStats.Name` that's unique from your `PupType`. This is where you can input your own `adultChance`, which is a 0-100 percent chance that a pup will be an adult. 
+### Variables
 * `customSpawnWeight` && `customAdultChance` - These are both variables that allow you to block the user from customizing.
 * `foodToHibernate` && `maxFood` - These are both present in `PupType` and `AdultModule`. This allows you to customize the food of your pups.
 There are more variables, but they aren't that important.
