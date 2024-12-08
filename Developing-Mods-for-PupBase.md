@@ -14,6 +14,32 @@ Here's a basic example:
 ```
 PupManager.Register(new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup, 100);
 ```
+
+If you want to know how to register a SlugcatStats.Name, I usually make my own class that'll contain all of the names that I'll be using. Then I'll have a register method and a unregister method to go along side it.
+Here's an example from the stalker:
+```
+public class StalkerNames
+{
+    public static SlugcatStats.Name Stalkerpup;
+
+    public static SlugcatStats.Name StalkerpupAdult;
+
+    public static void RegisterValues()
+    {
+        Stalkerpup = new SlugcatStats.Name("Stalkerpup", register: true);
+        StalkerpupAdult = new SlugcatStats.Name("StalkerpupAdult", register: true);
+    }
+
+    public static void UnregisterValues()
+    {
+        Stalkerpup?.Unregister();
+        Stalkerpup = null;
+        StalkerpupAdult?.Unregister();
+        StalkerpupAdult = null;
+    }
+}
+```
+
 # Modifying the stats
 From here, you can modify your puptype in various ways, by augmenting its food pips, allowing it to become an adult, or changing how frequently it'll spawn in where. If your puptype is something that can be referenced, then you can modify its stats quite simply.
 ```
