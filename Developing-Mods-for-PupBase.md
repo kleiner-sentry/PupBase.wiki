@@ -55,7 +55,7 @@ new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup) { regio
 ```
 ^ Do note: this was taken from a list. You don't need to reference the puptype at all in order to modify your stats.
 # Common use cases
-From here, assuming your defined names are publicly available to all of your code. you should be able to use the names that you've defined for yourself. Here's an example taken from the stalker mod:
+These are probably going to be the most common things that you'll be doing once you've set everything up. Assuming your defined names are publicly available to all of your code, you should be able to use the names that you've defined for yourself. Here's an example taken from the stalker mod:
 ```
 public static void SlugcatStats_ctor(On.SlugcatStats.orig_ctor orig, SlugcatStats self, SlugcatStats.Name slugcat, bool malnourished)
 {
