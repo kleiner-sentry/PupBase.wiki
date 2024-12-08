@@ -172,23 +172,3 @@ Other bits of info that you should know.
 * The point in which the pup has its PupType generated is in `Player.NPCStats`, before the stats are created.
 * `PupManager` blacklists certain IDs, which is something modders can modify.
 * If you want to see what PupBase is doing, you can go to `Rain World\BepInEx\LogOutput.log`. If you want to see even more info, enable the debug setting in the remix menu.
-
-If you wish to modify your pup's stats or personality, I highly recommend IL hooking NPCStats. Here's some example code I use.
-```
-ILCursor statsCurs = new ILCursor(il);
-statsCurs.GotoNext(MoveType.After, (Instruction x) => x.MatchStfld<Player.NPCStats>("EyeColor"));
-statsCurs.Emit(OpCodes.Ldarg_0);
-statsCurs.Emit(OpCodes.Ldarg_1);
-statsCurs.EmitDelegate(delegate (Player.NPCStats self, Player player)
-{
-    if (player.PupType().name == StalkerNames.Stalkerpup)
-    {
-        //insert pup stats
-
-        AbstractCreature.Personality personality = player.abstractCreature.personality;
-        //insert personality stats
-
-        Mathf.Pow(Random.value, 0.25f));
-    }
-});
-```
