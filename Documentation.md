@@ -13,10 +13,13 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 * `isAdultName` - If the given `SlugcatStats.Name` has an adult module, It'll return true.
 # `PupStateEx`
 This class is what you'll be using to access the pups individually assigned `PupType`, located in `PlayerState`. There are a few other variables, but those aren't as important. There are a few functions that you can use to access this.
-
-**NOTE: `pupType` can be null! Build your code accordingly.**
+## Variables
+* `pupType` - The variable that stores what type this pup is. NOTE: `pupType` can be null! Build your code accordingly.
+* `prioritize` - If set to false, allows pups+ and any other type of custom pup to spawn over this puptype. If set to true, it'll manually override pups+ to not set a variant. This is used to allow compatibility.
+* `age` - Used for the aging mechanic. It's used as a counter to show how many cycles this pup has gone with a full tummy.
+## Methods
 * `PupState` - there are two of these, one in `Player` and one in `PlayerState`. This will grant you access to the pups assigned `PupType`.
-* `PupType` - Not to confuse this for the class, this function will skip ahead and return you the pups assigned `PupType`. Used to make code look short and clean.
+* `PupType` - Not to confuse this for the class, or the variable, this function will skip ahead and return you the pups assigned `PupType`. Used to make code look short and clean.
 # `PupType`
 This class holds a lot of the important information that this mod will use. It also has a few modules, which you can assign and use to augment how your pup functions.
 ## Modules
