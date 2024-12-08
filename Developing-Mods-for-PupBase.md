@@ -166,7 +166,6 @@ public static bool CheckPupCompatibility(Player player)
 I don't have any more examples to show, so hopefully you get the gist of what needs to be done.
 # Misc
 Other bits of info that you should know.
-* You should set your pups' stats in the `SlugcatStats` Constructor.
 * The point in which the pup has its PupType generated is in `Player.NPCStats`, before the stats are created.
 * `PupManager` blacklists certain IDs, which is something modders can modify.
 * If you want to see what PupBase is doing, you can go to `Rain World\BepInEx\LogOutput.log`. If you want to see even more info, enable the debug setting in the remix menu.
