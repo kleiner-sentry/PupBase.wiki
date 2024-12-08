@@ -36,6 +36,8 @@ This allows pups to become an adult. You must input your own `SlugcatStats.Name`
 * `disableAging` - Disable the aging mechanic. For pups who are immortal. (or take an insanely long time to mature)
 * `agingMultiplier` - Multiplies the user-adjusted age in which pups will spawn. It will round to the nearest whole number, with a floor of 1 and a ceiling of 100000.
 * `customAdultChance` - Allow users to modify the adult chance. Enabled by default.
+* `defaultAdultChance` - The normal adultChance with no modifiers. Can only be set by defining a adultChance parameter when registering.
+* `adultChance` - The adultChance, when taking into account user adjustments.
 ## PupType Variables
 * `modName` - Your modname. If set null upon registering, will be set to "???". Can only be set upon registering.
 * `name` - The name of your puptype. if set to null upon registering, you'll be heckled in the logs and the pup will be assigned "Testpup". Can only be set upon registering.
@@ -46,4 +48,4 @@ This allows pups to become an adult. You must input your own `SlugcatStats.Name`
 * `hideInMenu` - should Pupbase prevent this registered name from showing up in the story select screen and in arena mode? (possibly useful if you want to make the main character of your campaign into a puptype. I haven't tested this so I'm unsure If it'll work at all.)
 * `customSpawnWeight` - This allows you to block the user from customizing its spawnweight.
 * `defaultSpawnWeight` - The normal spawnweight with no modifiers. Can only be set by defining a spawnweight parameter when registering.
-* `spawnWeight` - The spawnweight, when taken into account user adjustments.
+* `spawnWeight` - The spawnweight, when taking into account user adjustments.
