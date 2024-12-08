@@ -49,7 +49,7 @@ pup.maxFood = 10;
 pup.regionModifiers = [new PupType.RegionModifier("SU", 1.2f)];
 pup.adultModule = new PupType.AdultModule(new SlugcatStats.Name("SlugpupAdult", register: true), 50);
 ```
-For the more advanced among you:
+For the more advanced coders among us:
 ```
 new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup) { regionModifiers = [new("SU", 1.2f)], adultModule = new(SlugpupNames.SlugpupAdult) }
 ```
