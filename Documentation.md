@@ -1,5 +1,5 @@
 # `PupManager`
-This is a class that manages all of its currently registered PupTypes. Inside, it contains a lot of generic functions that allow you to access specific information within. 
+This is a class that manages all of its currently registered PupTypes. Inside, it contains a lot of generic functions that allow you to access specific information within. Do note that if an adult name is given, it'll search for that too and return a `PupType.name`.
 ## Lists
 * `GetPupTypeList` - Returns a list of all registered `PupType`.
 * `GetPupTypeListName` - Returns a list of all registered `PupType` in `SlugcatStats.Name` form.
@@ -9,6 +9,8 @@ This is a class that manages all of its currently registered PupTypes. Inside, i
 * `TryGetPupType` - Returns `false` if it can't find the `PupType`. Otherwise, It'll return `true` and outputs the `PupType` found.
 * `GetPupTypeFromString` - Returns the appropriate `PupType` based on the string given.
 * `TryGetPupTypeFromString` - If the given string contains a name from a `PupType`, it will return `true` and output sthe `PupType` found.
+## Misc
+* `isAdultName` - If the given `SlugcatStats.Name` has an adult module, It'll return true.
 # `PupStateEx`
 This class is what you'll be using to access the pups individually assigned `PupType`, located in `PlayerState`. There are a few other variables, but those aren't as important. There are a few functions that you can use to access this.
 
@@ -18,9 +20,27 @@ This class is what you'll be using to access the pups individually assigned `Pup
 # `PupType`
 This class holds a lot of the important information that this mod will use. It also has a few modules, which you can assign and use to augment how your pup functions.
 ## Modules
-* `RegionModifier` && `CampaignModifier` - They both modify the pups spawn weight based on where they are / what story mode campaign they're in. They both have two tags: `Exclusive` - which prevents all other pups from spawning, and `Unique` - which allows your pup to spawn in only the region/campaign it was set to.
-* `AdultModule` - This allows pups to become an adult. You must input your own `SlugcatStats.Name` that's unique from your `PupType`. This is where you can input your own `adultChance`, which is a 0-100 percent chance that a pup will be an adult. 
-## Variables
-* `customSpawnWeight` && `customAdultChance` - These are both variables that allow you to block the user from customizing.
-* `foodToHibernate` && `maxFood` - These are both present in `PupType` and `AdultModule`. This allows you to customize the food of your pups.
-There are more variables, but they aren't that important.
+### `RegionModifier` && `CampaignModifier`
+They both modify the pups spawn weight based on where they are / what story mode campaign they're in.
+* `str` - Represents the region ID or the campaign name.
+* `multiplier` - How much this modifier will multiply its spawn weight.
+* `exclusive` - A tag used to make this specific region only allow your kind of pup. If another PupType has this exclusive tag in the same region/campaign as this is used in, they'll both spawn.
+* `unique` - Make this kind of pup only spawn in this region/campaign.
+### `AdultModule`
+This allows pups to become an adult. You must input your own `SlugcatStats.Name` that's unique from your `PupType`. This is where you can input your own `adultChance`, which is a 0-100 percent chance that a pup will be an adult. 
+* `name` - the name of the adult puptype. if set to null upon registering, you'll be heckled in the logs and the pup will be assigned "TestpupAdult". Can only be set upon registering.
+* `foodToHibernate` && `maxFood` - these both set the food of your pups when they're an adult.
+* `disableAging` - Disable the aging mechanic. For pups who are immortal. (or take an insanely long time to mature)
+* `agingMultiplier` - Multiplies the user-adjusted age in which pups will spawn. It will round to the nearest whole number, with a floor of 1 and a ceiling of 100000.
+* `customAdultChance` - Allow users to modify the adult chance. Enabled by default.
+## PupType Variables
+* `modName` - Your modname. If set null upon registering, will be set to "???". Can only be set upon registering.
+* `name` - The name of your puptype. if set to null upon registering, you'll be heckled in the logs and the pup will be assigned "Testpup". Can only be set upon registering.
+* `adultModule` - This is where you'll define an AdultModule.
+* `hasAdultModule` - Allows you to quickly check if this puptype has an adult module defined.
+* `regionModifiers` && `campaignModifiers` - Allows you to define your own region modifier and cmapoa
+* `foodToHibernate` && `maxFood` - These allow you to customize the food of your pups when they're a pup.
+* `hideInMenu` - should Pupbase prevent this registered name from showing up in the story select screen and in arena mode? (possibly useful if you want to make the main character of your campaign into a puptype. I haven't tested this so I'm unsure If it'll work at all.)
+* `customSpawnWeight` - This allows you to block the user from customizing its spawnweight.
+* `defaultSpawnWeight` - The normal spawnweight with no modifiers. Read-only.
+* `spawnWeight` - The spawnweight, when taken into account user adjustments.
