@@ -45,5 +45,5 @@ This allows pups to become an adult. You must input your own `SlugcatStats.Name`
 * `foodToHibernate` && `maxFood` - These allow you to customize the food of your pups when they're a pup.
 * `hideInMenu` - should Pupbase prevent this registered name from showing up in the story select screen and in arena mode? (possibly useful if you want to make the main character of your campaign into a puptype. I haven't tested this so I'm unsure If it'll work at all.)
 * `customSpawnWeight` - This allows you to block the user from customizing its spawnweight.
-* `defaultSpawnWeight` - The normal spawnweight with no modifiers. Read-only.
+* `defaultSpawnWeight` - The normal spawnweight with no modifiers. Can only be set by defining a spawnweight parameter when registering.
 * `spawnWeight` - The spawnweight, when taken into account user adjustments.
