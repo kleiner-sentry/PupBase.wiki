@@ -2,19 +2,144 @@ Welcome to the PupBase wiki!
 This mod is intended for programmers with some experience modding for Rainworld.
 
 # How to register a new PupType
-To start using this mod, you need to create a new PupType. This can be done by using the function `Register`, in `PupManager`. You should do this during `OnModsInit`.
-When making your own PupType, You'll need to input your mod name and a `SlugcatStats.Name`. You should register your own names because PupBase won't. 
-Here's a list of optional arguments that you can add to your PupType. Additionally, from here you can set the PupTypes' `spawnWeight`. You wont be able to modify that anywhere else except when making a new `PupType`.
+To start using this mod, you need to create a new PupType. This can be done by using `PupManager.Register`. You should do this during `OnModsInit`.
+You'll need to input the name of your mod, the name of your puptype as a `SlugcatStats.Name`, and if you wish, your spawnweight. 
 
-If you've done things correctly, your new PupType will show up in the mods Registry. If it does, congrats! Now you can use this mod to distinguish between other types of pups.
+You must register your own SlugcatStats.Name. However, you don't have to worry about it showing up in the menus (this can be toggled).
+If you want to set your spawnweight to be anything but 100, you MUST specify that as a parameter while registering your puptype.
 
-Here's an example:
+If you've done things correctly, your new PupType will show up in the mods Registry.
+
+Here's a basic example:
 ```
-PupManager.Register(new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup) { regionModifiers = [new("SU", 1.2f)], adultModule = new PupType.AdultModule(SlugpupNames.SlugpupAdult) });
+PupManager.Register(new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup, 100);
 ```
+# Modifying the stats
+From here, you can modify your puptype in various ways, by augmenting its food pips, allowing it to become an adult, or changing how frequently it'll spawn in where. If your puptype is something that can be referenced, then you can modify its stats quite simply.
+```
+PupType pup = PupManager.Register(new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup, 100);
+pup.foodToHibernate = 5;
+pup.maxFood = 10;
+pup.regionModifiers = [new PupType.RegionModifier("SU", 1.2f)];
+pup.adultModule = new PupType.AdultModule(new SlugcatStats.Name("SlugpupAdult", register: true), 50);
+```
+For the more advanced among you:
+```
+new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup) { regionModifiers = [new("SU", 1.2f)], adultModule = new(SlugpupNames.SlugpupAdult) }
+```
+^ Do note: this was taken from a list. You don't need to reference the puptype at all in order to modify your stats.
+# Common use cases
+From here, assuming your defined names are publicly available to all of your code. you should be able to use the names that you've defined for yourself. Here's an example taken from the stalker mod:
+```
+public static void SlugcatStats_ctor(On.SlugcatStats.orig_ctor orig, SlugcatStats self, SlugcatStats.Name slugcat, bool malnourished)
+{
+    orig(self, slugcat, malnourished);
 
-# Using the mod
-For the most part, you'll likely be checking if a pup is of your type. However, there may be other circumstances where you'll need to do more than that. This mod has some methods to help you.
+    if (slugcat == StalkerNames.Stalkerpup)
+    {
+        self.bodyWeightFac = malnourished ? 0.45f : 0.65f;
+        self.generalVisibilityBonus = -0.3f;
+        self.visualStealthInSneakMode = 0.6f;
+        self.loudnessFac = 0.5f;
+        self.lungsFac = 0.8f;
+        self.throwingSkill = 0;
+        self.poleClimbSpeedFac = 0.75f;
+        self.corridorClimbSpeedFac = 0.75f;
+        self.runspeedFac = 0.8f;
+    }
+    else if (slugcat == StalkerNames.StalkerpupAdult)
+    {
+        self.bodyWeightFac = malnourished ? 0.75f : 0.85f;
+        self.generalVisibilityBonus = -0.3f;
+        self.visualStealthInSneakMode = 0.6f;
+        self.loudnessFac = 0.5f;
+        self.lungsFac = 1f;
+        self.throwingSkill = 0;
+        self.poleClimbSpeedFac = 0.75f;
+        self.corridorClimbSpeedFac = 0.75f;
+        self.runspeedFac = 0.8f;
+    }
+}
+```
+This code segment modifies the stats of the pups' personality and behavior. It's very math-intensive.
+```
+public static void Player_NPCStats_ctorIL(ILContext il)
+{
+    ILCursor c = new ILCursor(il);
+    if (c.TryGotoNext(
+        MoveType.After,
+        x => x.MatchStfld<Player.NPCStats>("EyeColor")))
+    {
+        c.MoveAfterLabels();
+        c.Emit(OpCodes.Ldarg_0);
+        c.Emit(OpCodes.Ldarg_1);
+        c.EmitDelegate(delegate (Player.NPCStats self, Player player)
+        {
+            if (player.PupType().name == StalkerNames.Stalkerpup || player.PupType().name == StalkerNames.StalkerpupAdult)
+            {
+                self.Bal = Mathf.Pow(Random.Range(0f, 1f), 0.8f);
+                self.Met = Mathf.Pow(Random.Range(0f, 1f), 2f);
+                self.Stealth = Mathf.Pow(Random.Range(0f, 1f), 0.3f);
+                self.Wideness = Mathf.Pow(Random.Range(0f, 1f), 2f);
+                self.S = Mathf.Pow(Random.Range(0.5f, 1f), 0.5f + self.Stealth);
+                self.Dark = true;
+                self.L = Mathf.Pow(Random.Range(0.8f, 1f), 1.5f + self.Stealth);
+                self.EyeColor = Mathf.Pow(Random.Range(0f, 1f), 2f - self.Stealth * 1.25f);
+
+                AbstractCreature.Personality personality = player.abstractCreature.personality;
+                personality.nervous = Mathf.Clamp01(Mathf.Pow(personality.nervous + Random.Range(0f, 0.3f), 0.4f + 0.15f * self.Size + 0.15f * self.L + 0.1f * self.Stealth));
+                personality.sympathy = Mathf.Clamp01(Mathf.Pow(personality.sympathy + Random.Range(0f, 0.2f), 0.5f + 0.15f * self.Size + 0.15f * self.Met));
+                personality.aggression = Mathf.Clamp01(Mathf.Pow(personality.aggression - Random.Range(0f, 0.15f), 1.35f + 0.15f * (1f - self.Size) + 0.1f * (1f - self.Met) + 0.15f * self.Stealth));
+                if (float.IsNaN(personality.aggression)) personality.aggression = 0.00000001f;
+
+                // Base Personality Calculations
+                personality.dominance = Mathf.Lerp(Random.value, (personality.energy + personality.bravery + personality.aggression) / 3f, Mathf.Pow(Random.value, 0.25f));
+            }
+        });
+    }
+}
+```
+If you can't use a predefined puptype/name but still want to check if the player/name in question is the puptype you're looking for, here's the type of code I recommend using:
+```
+if (PupManager.TryGetPupType(StalkerNames.Stalkerpup, out PupType pupType) && player.PupType() == pupType)
+```
+# Making this optional
+As I have shown with the stalker mod, you can in fact make Pupbase an optional feature. In order to register your puptypes, you must make sure Pupbase is enabled, and then call a separate method that will register all of your puptypes. I recommend you make the "checking if pupbase is enabled" part a boolean for all of your code to use, to hasten things.
+Here's a few segments of code taken from the stalker mod:
+```
+public static bool PupBase = false;
+
+StalkerNames.RegisterValues(); // registers Stalkerpup and StalkerpupAdult as a SlugcatStats.Name
+if (ModManager.ActiveMods.Any(mod => mod.id == "Antoneeee.PupBase"))
+{
+    PupBaseInit();
+}
+
+public static void PupBaseInit()
+{
+    _ = PupManager.Register(new PupType(MOD_NAME, StalkerNames.Stalkerpup, spawnWeight: 50) { regionModifiers = [new("LF", 1.2f)], campaignModifiers = [new("Stalker", 1.2f), new("Reaper", 0.9f)], adultModule = new(StalkerNames.StalkerpupAdult) });
+    PupBase = true;
+}
+```
+^ Do note: The reason why I've defined this puptype as "_" (AKA undefined) is because I don't actually want to define it. To define it would force your mod to require Pupbase to be installed (otherwise you'll get errors and your mod might not work at all).
+
+As a general rule of thumb: any bit of code that uses my mod should be made as its own method. Anything that calls those methods must also check if my mod is enabled. This check cannot be inside the methods. It can be tedious, but it's necessary if you don't want your mod to break.
+Here's an example that I use in the stalker mod:
+```
+if (Plugin.PupBase && Plugin.CheckPupCompatibility(player)) // A snippet of code demonstrating that you MUST check if Pupbase is enabled first before running any bit of code that uses Pupbase.
+
+public static bool CheckPupCompatibility(Player player)
+{
+    if (PupManager.TryGetPupType(StalkerNames.Stalkerpup, out PupType pupType) && player.PupType() == pupType)
+    {
+        return true;
+    }
+    return false;
+}
+```
+I don't have any more examples to show, so hopefully you get the gist of what needs to be done.
+
+# Documentation
 ## `PupManager`
 This is a class that manages all of its currently registered PupTypes. Inside, it contains a lot of generic functions that allow you to access specific information within. 
 ### Lists
