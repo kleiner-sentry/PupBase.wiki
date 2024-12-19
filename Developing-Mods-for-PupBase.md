@@ -46,7 +46,7 @@ From here, you can modify your puptype in various ways, by augmenting its food p
 PupType pup = PupManager.Register(new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup, 100);
 pup.foodToHibernate = 5;
 pup.maxFood = 10;
-pup.regionModifiers = [new PupType.RegionModifier("SU", 1.2f)];
+pup.regionModifiers = [new PupType.RegionModifier("SU") { spawnMultiplier = 1.2f }];
 pup.adultModule = new PupType.AdultModule(new SlugcatStats.Name("SlugpupAdult", register: true), 50);
 ```
 For the more advanced coders among us:
