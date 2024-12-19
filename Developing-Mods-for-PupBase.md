@@ -51,7 +51,7 @@ pup.adultModule = new PupType.AdultModule(new SlugcatStats.Name("SlugpupAdult", 
 ```
 For the more advanced coders among us:
 ```
-new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup) { regionModifiers = [new("SU", 1.2f)], adultModule = new(SlugpupNames.SlugpupAdult) }
+new PupType(Plugin.MOD_NAME, MoreSlugcatsEnums.SlugcatStatsName.Slugpup) { regionModifiers = [new("SU") { spawnMultiplier = 1.2f }], adultModule = new(SlugpupNames.SlugpupAdult) }
 ```
 ^ Do note: this was taken from a list. You don't need to reference the puptype at all in order to modify your stats.
 # Common use cases
@@ -143,7 +143,7 @@ if (ModManager.ActiveMods.Any(mod => mod.id == "Antoneeee.PupBase"))
 
 public static void PupBaseInit()
 {
-    _ = PupManager.Register(new PupType(MOD_NAME, StalkerNames.Stalkerpup, spawnWeight: 50) { regionModifiers = [new("LF", 1.2f)], campaignModifiers = [new("Stalker", 1.2f), new("Reaper", 0.9f)], adultModule = new(StalkerNames.StalkerpupAdult) });
+    _ = PupManager.Register(new PupType(MOD_NAME, StalkerNames.Stalkerpup, spawnWeight: 50) { regionModifiers = [new("LF") { spawnMultiplier = 1.2f } ], campaignModifiers = [new("Stalker") { spawnMultiplier = 1.2f }, new("Reaper") { spawnMultiplier = 0.9f } ], adultModule = new(StalkerNames.StalkerpupAdult) });
     PupBase = true;
 }
 ```
