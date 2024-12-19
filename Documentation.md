@@ -27,7 +27,8 @@ These are optional things that you can add that will augment its stats.
 ### `RegionModifier` & `CampaignModifier`
 They both modify the pups spawn weight based on where they are / what story mode campaign they're in.
 * `str` - Represents the region ID or the campaign name.
-* `multiplier` - How much this modifier will multiply its spawn weight.
+* `spawnMultiplier` - How much this modifier will multiply its spawn weight.
+* `adultMultiplier` - How much this modifier will multiply its adult chance.
 * `exclusive` - A tag used to make this specific region only allow your kind of pup. If another PupType has this exclusive tag in the same region/campaign as this is used in, they'll both spawn.
 * `unique` - Make this kind of pup only spawn in this region/campaign.
 ### `AdultModule`
