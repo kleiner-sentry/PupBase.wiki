@@ -51,3 +51,8 @@ This allows pups to become an adult. You must input your own `SlugcatStats.Name`
 * `customSpawnWeight` - This allows you to block the user from customizing its spawnweight.
 * `defaultSpawnWeight` - The normal spawnweight with no modifiers. Can only be set by defining a spawnweight parameter when registering.
 * `spawnWeight` - The spawnweight, when taking into account user adjustments.
+## PupType Methods
+* `CalculateWeight` - Used to calculate the final spawn weight based on region and campaign. Outputs the final spawn weight and the final adult chance.
+* `ModifiersToString` - combines RegionToString and CampaignToString together into one string.
+* `RegionsToString` - Compiles all the region modifiers into a list.
+* `CampiagnsToString` - Compiles all the campaign modifiers into a list.
